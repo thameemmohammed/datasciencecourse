@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Master Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --light: #F7FFF7;
+            --dark: #1A535C;
+            --success: #06D6A0;
+            --warning: #EF476F;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3f2fd 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: zoomIn 1.5s ease;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .course-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 2rem 0;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .step-card:nth-child(1) { animation-delay: 0.1s; }
+        .step-card:nth-child(2) { animation-delay: 0.2s; }
+        .step-card:nth-child(3) { animation-delay: 0.3s; }
+        .step-card:nth-child(4) { animation-delay: 0.4s; }
+        .step-card:nth-child(5) { animation-delay: 0.5s; }
+        .step-card:nth-child(6) { animation-delay: 0.6s; }
+        .step-card:nth-child(7) { animation-delay: 0.7s; }
+        .step-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 2;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-image {
+            height: 160px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .step-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .step-card:hover .step-image img {
+            transform: scale(1.1);
+        }
+
+        .step-content {
+            padding: 25px;
+        }
+
+        .step-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+
+        .step-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            animation: zoomIn 0.4s ease;
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .resources {
+            margin-top: 30px;
+        }
+
+        .resources h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .resource-list {
+            list-style-type: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .resource-list li:hover {
+            transform: translateX(5px);
+            background: #e9ecef;
+        }
+
+        .resource-list li i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--success);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .course-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-image {
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Data Science Master Course</h1>
+            <p>Your complete roadmap to becoming a data scientist. Learn step-by-step with our comprehensive curriculum.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero-image">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'><rect width='600' height='300' fill='%231A535C'/><text x='300' y='150' font-family='Arial' font-size='24' fill='white' text-anchor='middle'>Data Science Course Banner</text></svg>" alt="Data Science Course">
+        </div>
+
+        <div class="course-steps">
+            <!-- Step 1 -->
+            <div class="step-card" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%23FF6B6B'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Excel for Data Analysis</text></svg>" alt="Excel for Data Analysis">
+                </div>
+                <div class="step-content">
+                    <h3>Excel for Data Analysis</h3>
+                    <p>Master Excel for data manipulation, analysis, and visualization. Learn essential functions, pivot tables, and charts.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%234ECDC4'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>SQL for Data Analysis</text></svg>" alt="SQL for Data Analysis">
+                </div>
+                <div class="step-content">
+                    <h3>SQL for Data Analysis</h3>
+                    <p>Learn to query databases, extract insights, and manipulate data using SQL.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%23FFD166'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Descriptive Statistics</text></svg>" alt="Descriptive Statistics">
+                </div>
+                <div class="step-content">
+                    <h3>Descriptive Statistics</h3>
+                    <p>Understand data distribution, central tendency, and variability with descriptive statistics.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step-card" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%2306D6A0'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Inferential Statistics</text></svg>" alt="Inferential Statistics">
+                </div>
+                <div class="step-content">
+                    <h3>Inferential Statistics</h3>
+                    <p>Learn hypothesis testing, confidence intervals, and making predictions from data samples.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step-card" data-step="5">
+                <div class="step-number">5</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%23EF476F'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Power BI for Analytics</text></svg>" alt="Power BI for Analytics">
+                </div>
+                <div class="step-content">
+                    <h3>Power BI for Analytics</h3>
+                    <p>Create interactive dashboards and business intelligence reports with Power BI.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="step-card" data-step="6">
+                <div class="step-number">6</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%231A535C'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Tableau for Data Visualization</text></svg>" alt="Tableau for Data Visualization">
+                </div>
+                <div class="step-content">
+                    <h3>Tableau for Data Visualization</h3>
+                    <p>Master data visualization techniques and create compelling stories with Tableau.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="step-card" data-step="7">
+                <div class="step-number">7</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%234ECDC4'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>Python Programming</text></svg>" alt="Python Programming">
+                </div>
+                <div class="step-content">
+                    <h3>Python Programming</h3>
+                    <p>Learn Python from basics to advanced concepts for data science and machine learning.</p>
+                    <button class="btn">Start Learning</button>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="step-card" data-step="8">
+                <div class="step-number">8</div>
+                <div class="step-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160' viewBox='0 0 300 160'><rect width='300' height='160' fill='%23FF6B6B'/><text x='150' y='80' font-family='Arial' font-size='18' fill='white' text-anchor='middle'>R Programming</text></svg>" alt="R Programming">
+                </div>
+                <div class="step-content">
+                    <h3>R Programming</h3>
+                    <p>Master R programming for statistical analysis, data visualization, and data manipulation.</p>
+                    <button class="btn pulse">Start Learning</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for displaying course content -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Course Title</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <iframe id="courseVideo" src="" allowfullscreen></iframe>
+                </div>
+                <div class="resources">
+                    <h3>Additional Resources</h3>
+                    <ul class="resource-list" id="resourceList">
+                        <!-- Resources will be added dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Data Science Master Course</h3>
+            <p>Your pathway to becoming a data science expert</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2023 Data Science Master Course. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Course data with YouTube video IDs and resources
+        const courseData = {
+            1: {
+                title: "Excel for Data Analysis",
+                videoId: "Vl0H-qTclOg", // Example ID for Excel tutorial
+                resources: [
+                    "Microsoft Excel Official Documentation",
+                    "Excel Functions Cheat Sheet",
+                    "Data Analysis with Excel - Practice Dataset"
+                ]
+            },
+            2: {
+                title: "SQL for Data Analysis",
+                videoId: "HXV3zeQKqGY", // Example ID for SQL tutorial
+                resources: [
+                    "SQL Syntax Reference Guide",
+                    "Sample Database for Practice",
+                    "SQL Interview Questions"
+                ]
+            },
+            3: {
+                title: "Descriptive Statistics",
+                videoId: "SzZ6GpcfoQY", // Example ID for descriptive statistics
+                resources: [
+                    "Statistics Fundamentals eBook",
+                    "Statistical Formulas Reference",
+                    "Practice Problems with Solutions"
+                ]
+            },
+            4: {
+                title: "Inferential Statistics",
+                videoId: "GFl0_tnyck8", // Example ID for inferential statistics
+                resources: [
+                    "Hypothesis Testing Guide",
+                    "Statistical Tables PDF",
+                    "Case Studies in Inferential Statistics"
+                ]
+            },
+            5: {
+                title: "Power BI for Analytics",
+                videoId: "AGrl-H87pRU", // Example ID for Power BI tutorial
+                resources: [
+                    "Power BI Desktop Download",
+                    "Sample Business Dataset",
+                    "Power BI Visualization Best Practices"
+                ]
+            },
+            6: {
+                title: "Tableau for Data Visualization",
+                videoId: "a7oP24l0asc", // Example ID for Tableau tutorial
+                resources: [
+                    "Tableau Public Download",
+                    "Data Visualization Principles Guide",
+                    "Tableau Community Projects"
+                ]
+            },
+            7: {
+                title: "Python Programming",
+                videoId: "rfscVS0vtbw", // Example ID for Python tutorial
+                resources: [
+                    "Python Official Documentation",
+                    "Python for Data Science eBook",
+                    "Practice Coding Exercises"
+                ]
+            },
+            8: {
+                title: "R Programming",
+                videoId: "_V8eKsto3Ug", // Example ID for R tutorial
+                resources: [
+                    "RStudio Download Link",
+                    "R for Data Science Book",
+                    "Statistical Analysis with R - Examples"
+                ]
+            }
+        };
+
+        // Get DOM elements
+        const modal = document.getElementById('courseModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const courseVideo = document.getElementById('courseVideo');
+        const resourceList = document.getElementById('resourceList');
+        const closeModal = document.getElementById('closeModal');
+        const stepCards = document.querySelectorAll('.step-card');
+
+        // Add event listeners to step cards
+        stepCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const stepNumber = this.getAttribute('data-step');
+                const course = courseData[stepNumber];
+                
+                // Update modal content
+                modalTitle.textContent = course.title;
+                courseVideo.src = `https://www.youtube.com/embed/${course.videoId}`;
+                
+                // Clear and update resource list
+                resourceList.innerHTML = '';
+                course.resources.forEach(resource => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-link"></i> ${resource}`;
+                    resourceList.appendChild(li);
+                });
+                
+                // Show modal
+                modal.style.display = 'flex';
+            });
+        });
+
+        // Close modal when close button is clicked
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            courseVideo.src = ''; // Stop video playback
+        });
+
+        // Close modal when clicking outside the modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                courseVideo.src = ''; // Stop video playback
+            }
+        });
+    </script>
+</body>
+</html>
